@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>afterglow — interactive playground</title>
+<meta name="description" content="A small interactive playground: particle flow fields, fragment shaders, generative audio visuals and a boids simulation. Vanilla JS, Canvas, WebGL and WebAudio.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="stage" aria-label="Interactive visual stage"></canvas>
+
+<header class="hud hud-top">
+  <div class="brand">
+    <h1>afterglow</h1>
+    <p>an interactive playground</p>
+  </div>
+  <div class="hud-right">
+    <span id="fps" class="fps" hidden>60 fps</span>
+    <button id="hide-ui" class="ghost-btn" type="button" title="Hide interface (H)">hide ui</button>
+  </div>
+</header>
+
+<div id="hero" class="hero" aria-hidden="true">
+  <span class="hero-line">move</span>
+  <span class="hero-line outline">touch</span>
+  <span class="hero-line">listen</span>
+</div>
+
+<aside id="panel" class="panel" aria-label="Scene controls">
+  <div class="panel-head">
+    <span id="scene-name">flow field</span>
+    <span id="scene-hint">drag to stir the current</span>
+  </div>
+
+  <label class="control">
+    <span>intensity</span>
+    <input id="intensity" type="range" min="0" max="100" value="55">
+  </label>
+  <label class="control">
+    <span>speed</span>
+    <input id="speed" type="range" min="10" max="200" value="100">
+  </label>
+  <label class="control">
+    <span>theme</span>
+    <select id="theme">
+      <option value="0">ultraviolet</option>
+      <option value="1">ember</option>
+      <option value="2">lagoon</option>
+      <option value="3">mono</option>
+    </select>
+  </label>
+
+  <div id="scene-actions" class="scene-actions"></div>
+</aside>
+
+<nav class="modes" aria-label="Scenes">
+  <button type="button" data-mode="flow" class="mode is-active"><span>01</span>flow</button>
+  <button type="button" data-mode="shader" class="mode"><span>02</span>shader</button>
+  <button type="button" data-mode="audio" class="mode"><span>03</span>audio</button>
+  <button type="button" data-mode="boids" class="mode"><span>04</span>boids</button>
+</nav>
+
+<footer class="hud hud-bottom">
+  <p>keys <kbd>1</kbd>–<kbd>4</kbd> scenes · <kbd>space</kbd> pause · <kbd>f</kbd> fps · <kbd>h</kbd> hide ui</p>
+  <p class="credit">built with canvas, webgl and webaudio — no libraries</p>
+</footer>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
